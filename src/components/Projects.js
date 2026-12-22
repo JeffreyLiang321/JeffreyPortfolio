@@ -14,6 +14,16 @@ const IMAGE_FALLBACK =
 
 const categoryOf = (project) => project.category || "Mini-projects";
 
+// "PartSelect" -> "partselect", so ?project=partselect opens that project's details.
+const slugOf = (project) =>
+  project.title
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const PROJECT_PARAM = "project";
+
 class Projects extends Component {
   constructor(props) {
     super(props);
@@ -24,12 +34,49 @@ class Projects extends Component {
     };
   }
 
+  componentDidMount() {
+    this.openFromUrl();
+  }
+
+  componentDidUpdate() {
+    this.openFromUrl();
+  }
+
+  // Projects arrive asynchronously, so check the URL until they have loaded, then only once.
+  openFromUrl() {
+    if (this.checkedUrl || !this.props.resumeProjects) {
+      return;
+    }
+    this.checkedUrl = true;
+
+    const slug = new URLSearchParams(window.location.search).get(PROJECT_PARAM);
+    if (!slug) {
+      return;
+    }
+    const project = this.props.resumeProjects.find((p) => slugOf(p) === slug.toLowerCase());
+    if (!project) {
+      return;
+    }
+    const section = document.getElementById("portfolio");
+    if (section) {
+      section.scrollIntoView();
+    }
+    this.openDetails(project);
+  }
+
   openDetails = (project) => {
     this.setState({ detailsModalShow: true, deps: project });
   };
 
   closeDetails = () => {
     this.setState({ detailsModalShow: false });
+
+    // Drop ?project= on close, so a refresh doesn't reopen the popup.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has(PROJECT_PARAM)) {
+      url.searchParams.delete(PROJECT_PARAM);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
   };
 
   renderFeatured(project) {
