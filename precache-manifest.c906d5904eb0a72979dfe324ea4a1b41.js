@@ -1,6 +1,6 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "6597e3bd7e0ca027bb1020c10bb236e4",
+    "revision": "ccc69b52c529bc7dbe9c49f42badaeff",
     "url": "/JeffreyPortfolio/index.html"
   },
   {
@@ -8,7 +8,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/JeffreyPortfolio/static/css/2.232ad3bb.chunk.css"
   },
   {
-    "revision": "e96f3e73bbca814795f5",
+    "revision": "eb1af6648126de9dcdf0",
     "url": "/JeffreyPortfolio/static/css/main.799234fe.chunk.css"
   },
   {
@@ -20,8 +20,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/JeffreyPortfolio/static/js/2.eb66ac1e.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "e96f3e73bbca814795f5",
-    "url": "/JeffreyPortfolio/static/js/main.fd8b56d2.chunk.js"
+    "revision": "eb1af6648126de9dcdf0",
+    "url": "/JeffreyPortfolio/static/js/main.858ea3ad.chunk.js"
   },
   {
     "revision": "f6f94d2ea156bcc93538",
@@ -40,8 +40,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/JeffreyPortfolio/static/media/Jeffrey_Liang_Brown_SoftwareEngineeringIntern.99fb848e.jpeg"
   },
   {
-    "revision": "ce02c453d6840d4c0ea244e8015cd8fa",
-    "url": "/JeffreyPortfolio/static/media/Jeffrey_Liang_Resume.ce02c453.pdf"
+    "revision": "2a11fe9b5900c15d01c5edfc7bc6e51a",
+    "url": "/JeffreyPortfolio/static/media/Jeffrey_Liang_Resume.2a11fe9b.pdf"
   },
   {
     "revision": "5284fed4f797873a7c505e87c2c51252",
